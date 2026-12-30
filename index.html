@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empower Learn SL — EduHub | MBSSE-Aligned Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sl-green: #1EB53A;
+      --sl-white: #FFFFFF;
+      --sl-blue: #0072C6;
+      --dark: #0F172A;
+      --muted: #475569;
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --border: #E2E8F0;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.25; }
+
+    /* Tricolor Bar + Glassmorphic Header */
+    .tricolor-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--sl-green) 0%, var(--sl-green) 33.3%, var(--sl-white) 33.3%, var(--sl-white) 66.6%, var(--sl-blue) 66.6%, var(--sl-blue) 100%);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sl-green), var(--sl-blue));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0, 114, 198, 0.25);
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover {
+      background: #E0F2FE;
+      color: var(--sl-blue);
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 2rem auto;
+      padding: 3.5rem 1.5rem;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 55%, #065F46 100%);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      max-width: 820px;
+      margin: 0 auto 1rem;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 1.8rem;
+      color: #E2E8F0;
+      font-size: 1.05rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--sl-green);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(30, 181, 58, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1180px;
+      margin: 3.5rem auto;
+      padding: 0 1.25rem;
+    }
+    .section-head {
+      margin-bottom: 1.75rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: var(--dark);
+    }
+    .section-head p {
+      color: var(--muted);
+      margin-top: 0.35rem;
+      max-width: 680px;
+    }
+
+    /* 3D Character Story Cards */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.35rem;
+    }
+    .char-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .char-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+      border-color: var(--sl-blue);
+    }
+    .avatar-3d {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.6rem;
+      color: #fff;
+      box-shadow: inset 0 -10px 18px rgba(0,0,0,0.22), 0 14px 24px rgba(15, 23, 42, 0.16);
+      position: relative;
+    }
+    .avatar-fatu { background: radial-gradient(circle at 30% 30%, #F472B6, #BE185D); }
+    .avatar-kadi { background: radial-gradient(circle at 30% 30%, #34D399, #047857); }
+    .avatar-tamba { background: radial-gradient(circle at 30% 30%, #60A5FA, #1D4ED8); }
+    .avatar-abu { background: radial-gradient(circle at 30% 30%, #FBBF24, #B45309); }
+    .char-card h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
+    .char-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.85rem; }
+    .char-link {
+      color: var(--sl-blue);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .card-link {
+      display: inline-block;
+      margin-top: 0.85rem;
+      color: var(--sl-blue);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #047857;
+      margin-bottom: 0.6rem;
+    }
+    .tag-blue { background: #EFF6FF; color: #1D4ED8; }
+
+    /* Panel Sections (Art & Craft, Tech, etc.) */
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem;
+    }
+    .upload-box {
+      border: 2px dashed #CBD5E1;
+      border-radius: 14px;
+      padding: 1.25rem;
+      text-align: center;
+      margin-top: 1rem;
+      background: #F8FAFC;
+    }
+
+    /* Story Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 22px;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #F1F5F9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 4rem;
+      background: var(--dark);
+      color: #CBD5E1;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .menu-btn { display: block; }
+      nav {
+        display: none;
+        width: 100%;
+      }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; margin-top: 0.5rem; }
+      .nav-wrap { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tricolor-bar"></div>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-logo">EL</span>
+        <span>Empower Learn SL</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#stories">Character Stories</a></li>
+          <li><a href="#tracks">Curriculum</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#art-craft">Art &amp; Craft</a></li>
+          <li><a href="#music">Music</a></li>
+          <li><a href="#exams">Past Questions</a></li>
+          <li><a href="#psychology">Teachers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <span class="badge">MBSSE-Aligned Learning • Freetown, Sierra Leone</span>
+      <h1>Empowering Every Learner from Primary to WASSCE</h1>
+      <p>Interactive 3D character stories, past questions with instant grading, basic AI-era computer skills, tablet coloring for kids, and child psychology training for teachers.</p>
+      <div class="cta-row">
+        <a href="#stories" class="btn btn-primary">Read 3D Stories</a>
+        <a href="#exams" class="btn btn-secondary">Try Past Questions</a>
+      </div>
+    </section>
+
+    <!-- 3D Character Stories -->
+    <section id="stories">
+      <div class="section-head">
+        <h2>Meet Our 3D Story Characters</h2>
+        <p>Click on Fatu, Kadi, Tamba, or Abu to jump directly into their story.</p>
+      </div>
+      <div class="char-grid">
+        <article class="char-card" onclick="openStory('fatu')" role="button" tabindex="0">
+          <div class="avatar-3d avatar-fatu">👧🏾</div>
+          <h3>Fatu</h3>
+          <p>The curious reader who loves solving puzzles at Freetown Central Market.</p>
+          <span class="char-link">Read Fatu’s Story →</span>
+        </article>
+
+        <article class="char-card" onclick="openStory('kadi')" role="button" tabindex="0">
+          <div class="avatar-3d avatar-kadi">👩🏾‍🎓</div>
+          <h3>Kadi</h3>
+          <p>A young leader preparing for her NPSE exams and helping her younger brother.</p>
+          <span class="char-link">Read Kadi’s Story →</span>
+        </article>
+
+        <article class="char-card" onclick="openStory('tamba')" role="button" tabindex="0">
+          <div class="avatar-3d avatar-tamba">👦🏾</div>
+          <h3>Tamba</h3>
+          <p>A bright builder who learns how numbers and machines shape our community.</p>
+          <span class="char-link">Read Tamba’s Story →</span>
+        </article>
+
+        <article class="char-card" onclick="openStory('abu')" role="button" tabindex="0">
+          <div class="avatar-3d avatar-abu">🧑🏾</div>
+          <h3>Abu</h3>
+          <p>An aspiring storyteller exploring Sierra Leonean history and creative writing.</p>
+          <span class="char-link">Read Abu’s Story →</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Curriculum Tracks -->
+    <section id="tracks">
+      <div class="section-head">
+        <h2>Curriculum &amp; Creative Tracks</h2>
+        <p>Structured learning pathways aligned with the Sierra Leone MBSSE syllabus.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Lower &amp; Upper Primary</span>
+          <h3>Nursery &amp; Phonics</h3>
+          <p>Foundational reading, letter sounds, numbers, and early comprehension stories.</p>
+          <a href="#stories" class="card-link">Explore Stories →</a>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">Exam Prep</span>
+          <h3>NPSE, BECE &amp; WASSCE</h3>
+          <p>Objective, theory, Lexis &amp; Structure (professions), Literature, and composition guides.</p>
+          <a href="#exams" class="card-link">Go to Past Questions →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Digital Skills</span>
+          <h3>Technology</h3>
+          <p>Hardware basics and practical Microsoft Word skills tailored for children in the AI era.</p>
+          <a href="#technology" class="card-link">Open Technology →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Creative</span>
+          <h3>Art &amp; Craft</h3>
+          <p>Tablet-friendly children’s coloring activities and direct PDF uploads for teachers.</p>
+          <a href="#art-craft" class="card-link">Open Art &amp; Craft →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Culture &amp; Rhythm</span>
+          <h3>Music</h3>
+          <p>Rhythm, singing, traditional Sierra Leonean sounds, and beginner music theory.</p>
+          <a href="#music" class="card-link">Open Music →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology -->
+    <section id="technology">
+      <div class="panel">
+        <span class="tag">AI-Era Digital Literacy</span>
+        <h2>Technology &amp; Basic Computer Skills</h2>
+        <p style="color: var(--muted); margin-top: 0.4rem;">
+          Focused on what children actually need today: understanding computer hardware components (monitor, keyboard, mouse, CPU) and practical <strong>Microsoft Word</strong> skills—typing, formatting, and writing clear documents—without unnecessary bloat.
+        </p>
+      </div>
+    </section>
+
+    <!-- Art & Craft -->
+    <section id="art-craft">
+      <div class="panel">
+        <span class="tag">Interactive Tablet Corner</span>
+        <h2>Art &amp; Craft — Coloring &amp; Teacher PDF Uploads</h2>
+        <p style="color: var(--muted); margin-top: 0.4rem;">
+          Kids can interact and color directly on their tablets, while teachers can upload printable PDF coloring sheets for classroom use.
+        </p>
+        <div class="upload-box">
+          <strong>Teacher PDF Upload Area</strong>
+          <p style="color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0.75rem;">Select a coloring worksheet PDF to share with your class.</p>
+          <input type="file" accept="application/pdf" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Music -->
+    <section id="music">
+      <div class="panel">
+        <span class="tag tag-blue">Rhythm &amp; Theory</span>
+        <h2>Music</h2>
+        <p style="color: var(--muted); margin-top: 0.4rem;">
+          Explore rhythm, singing, traditional Sierra Leonean sounds, and foundational music theory designed to keep young learners engaged.
+        </p>
+      </div>
+    </section>
+
+    <!-- Past Questions & Composition Scanner -->
+    <section id="exams">
+      <div class="section-head">
+        <h2>Past Questions &amp; Diagnostic Testing</h2>
+        <p>Read your lesson notes, test yourself, and get instant scores and feedback.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>NPSE (Primary 6)</h3>
+          <p>General Paper, Verbal, Quantitative, Maths, and English (objective + fill-in-the-gap). Includes composition &amp; letter writing scan-for-marking.</p>
+        </div>
+        <div class="card">
+          <h3>BECE Language Arts</h3>
+          <p>Objective, theory, composition/letter writing, and Literature (literary devices, poetry, and prose).</p>
+        </div>
+        <div class="card">
+          <h3>WASSCE English</h3>
+          <p>Comprehension, summary, Oral English, and Lexis &amp; Structure covering occupational vocabulary (law, engineering, journalism, agriculture, building, photography).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher Psychology Course -->
+    <section id="psychology">
+      <div class="panel">
+        <span class="tag">Teacher Certification</span>
+        <h2>How Children Learn — Child Psychology</h2>
+        <p style="color: var(--muted); margin-top: 0.4rem;">
+          Dedicated training modules for teachers covering child psychology, effective classroom management, and report card management.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Story Modal -->
+  <div class="modal-backdrop" id="storyModal" onclick="if(event.target === this) closeStory()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeStory()" aria-label="Close">×</button>
+      <h2 id="modalTitle" style="margin-bottom: 0.75rem;">Character Story</h2>
+      <p id="modalBody" style="color: var(--muted);"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Empower Learn SL — EduHub</strong> • Freetown, Sierra Leone</p>
+    <p style="margin-top: 0.35rem;">Aligned with the Sierra Leone MBSSE Curriculum</p>
+  </footer>
+
+  <script>
+    const stories = {
+      fatu: {
+        title: "Fatu’s Story — The Curiosity Spark",
+        body: "Fatu loved walking past the busy stalls with her mother. Every morning she counted the mangoes, read the signboards aloud, and asked how things worked. Soon, she started writing down her own mini-stories and sharing them with her classmates."
+      },
+      kadi: {
+        title: "Kadi’s Story — Ready for the NPSE",
+        body: "Kadi stayed consistent with her study routine. After reading her notes each afternoon, she tested herself on past questions. Whenever she missed a grammar rule, she went right back to her notes until she mastered it—and helped her younger brother do the same."
+      },
+      tamba: {
+        title: "Tamba’s Story — Building Smarter",
+        body: "Tamba dreamed of becoming an engineer. He learned how basic tools, scaffolds, and measurements keep buildings strong—and how computers help people plan, write, and solve problems faster in the modern world."
+      },
+      abu: {
+        title: "Abu’s Story — Words That Matter",
+        body: "Abu discovered that good writing is like music: it needs rhythm, clear structure, and the right vocabulary. By practicing letters and compositions every week, he turned his ideas into stories everyone wanted to read."
+      }
+    };
+
+    function openStory(key) {
+      const s = stories[key];
+      if (!s) return;
+      document.getElementById('modalTitle').textContent = s.title;
+      document.getElementById('modalBody').textContent = s.body;
+      document.getElementById('storyModal').classList.add('open');
+    }
+
+    function closeStory() {
+      document.getElementById('storyModal').classList.remove('open');
+    }
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
