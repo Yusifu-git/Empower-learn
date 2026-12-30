@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empower Learn | Admin Portal</title>
+  <style>
+    :root {
+      --green: #0b7a3b;
+      --blue: #0d47a1;
+      --white: #ffffff;
+      --light: #f4f7f6;
+      --dark: #1c2833;
+      --border: #d5e0db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      color: var(--white);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 1.2rem;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      color: var(--blue);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--green);
+      padding-bottom: 0.4rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 0.8rem;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.2rem;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #09612f;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    li {
+      background: var(--light);
+      padding: 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Empower Learn — Admin Portal</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="streams.html">Streams</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Manage Subjects & Streams -->
+    <section class="card">
+      <h2>Manage Subjects (NPSE / BECE / WASSCE)</h2>
+      <form id="subjectForm">
+        <label for="stream">Exam Stream</label>
+        <select id="stream" required>
+          <option value="NPSE">NPSE</option>
+          <option value="BECE">BECE</option>
+          <option value="WASSCE">WASSCE</option>
+        </select>
+
+        <label for="subjectName">Subject Name</label>
+        <input type="text" id="subjectName" placeholder="e.g., Mathematics" required />
+
+        <button type="submit">Add Subject</button>
+      </form>
+
+      <ul id="subjectList">
+        <li>Mathematics <span class="badge">WASSCE</span></li>
+        <li>Integrated Science <span class="badge">BECE</span></li>
+        <li>Quantitative Aptitude <span class="badge">NPSE</span></li>
+      </ul>
+    </section>
+
+    <!-- Manage Shop Resources -->
+    <section class="card">
+      <h2>Manage Shop Resources</h2>
+      <form id="resourceForm">
+        <label for="resourceTitle">Resource Title</label>
+        <input type="text" id="resourceTitle" placeholder="e.g., WASSCE Past Papers Pack" required />
+
+        <label for="resourcePrice">Price (Le / SLE)</label>
+        <input type="number" id="resourcePrice" placeholder="e.g., 50" required />
+
+        <label for="resourceDesc">Description</label>
+        <textarea id="resourceDesc" rows="3" placeholder="Brief summary of the resource"></textarea>
+
+        <button type="submit">Add Resource</button>
+      </form>
+
+      <ul id="resourceList">
+        <li>BECE Complete Study Guide <span class="badge">SLE 40</span></li>
+        <li>NPSE Practice Bundle <span class="badge">SLE 25</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const subjectForm = document.getElementById('subjectForm');
+    const subjectList = document.getElementById('subjectList');
+
+    subjectForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const stream = document.getElementById('stream').value;
+      const subject = document.getElementById('subjectName').value.trim();
+      if (!subject) return;
+
+      const li = document.createElement('li');
+      li.innerHTML = `${subject} <span class="badge">${stream}</span>`;
+      subjectList.appendChild(li);
+      subjectForm.reset();
+    });
+
+    const resourceForm = document.getElementById('resourceForm');
+    const resourceList = document.getElementById('resourceList');
+
+    resourceForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('resourceTitle').value.trim();
+      const price = document.getElementById('resourcePrice').value.trim();
+      if (!title || !price) return;
+
+      const li = document.createElement('li');
+      li.innerHTML = `${title} <span class="badge">SLE ${price}</span>`;
+      resourceList.appendChild(li);
+      resourceForm.reset();
+    });
+  </script>
+</body>
+</html>
