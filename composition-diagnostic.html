@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>AI Composition & Letter-Writing Diagnostic | Empower Learn Sierra Leone</title>
+ <meta name="description" content="Scan written compositions and letters, grade grammar and WAEC/MBSSE structure, get diagnostic feedback, and link directly to Empower Learn SL lesson notes." />
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+ <style>
+ :root {
+ --green: #14804a;
+ --green-dark: #0f6339;
+ --green-soft: #eaf6f0;
+ --yellow: #f0b429;
+ --yellow-soft: #fef8e7;
+ --blue: #1d5ca8;
+ --blue-soft: #edf3fb;
+ --red: #b91c1c;
+ --red-soft: #fef2f2;
+ --purple: #6b46c1;
+ --purple-soft: #f3effd;
+ --ink: #0f172a;
+ --muted: #475569;
+ --line: #e2e8f0;
+ --white: #ffffff;
+ --bg: #f8fafc;
+ --radius: 20px;
+ --shadow: 0 12px 32px -8px rgba(15,23,42,0.08), 0 4px 12px -4px rgba(15,23,42,0.04);
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ html { scroll-behavior: smooth; }
+ body {
+ font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ color: var(--ink);
+ background: var(--bg);
+ line-height: 1.6;
+ font-size: 16px;
+ }
+ h1, h2, h3, h4, .brand b, .logo {
+ font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", sans-serif;
+ letter-spacing: -0.02em;
+ }
+ a { color: inherit; text-decoration: none; }
+ .container { width: min(1160px, 92%); margin: 0 auto; }
+ .flagbar { height: 6px; background: linear-gradient(90deg, #1eb53a 33%, #fff 33% 66%, #0072c6 66%); }
+ header {
+ background: rgba(255,255,255,0.95);
+ backdrop-filter: blur(8px);
+ border-bottom: 1px solid var(--line);
+ position: sticky; top: 0; z-index: 50;
+ box-shadow: 0 2px 12px rgba(15,23,42,0.04);
+ }
+ .nav {
+ display: flex; align-items: center; justify-content: space-between;
+ padding: 14px 0; gap: 12px; flex-wrap: wrap;
+ }
+ .brand { display: flex; align-items: center; gap: 12px; }
+ .logo {
+ width: 44px; height: 44px; border-radius: 13px;
+ background: linear-gradient(135deg, var(--green), #1b9e5c);
+ color: #fff; display: grid; place-items: center;
+ font-weight: 800; font-size: 19px;
+ box-shadow: 0 6px 16px -4px rgba(20,128,74,0.35);
+ }
+ .brand b { display: block; font-size: 19px; line-height: 1.1; }
+ .brand small { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+ .navr { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+ .navr a { font-weight: 600; color: var(--muted); padding: 6px 10px; border-radius: 10px; }
+ .navr a:hover { color: var(--green-dark); background: var(--green-soft); }
+
+ .hero {
+ background: linear-gradient(180deg, var(--green-soft), var(--bg));
+ padding: 44px 0 28px;
+ text-align: center;
+ }
+ .tag {
+ display: inline-block; background: var(--yellow-soft);
+ border: 1px solid #f1dc9b; color: #7a5a00;
+ padding: 6px 14px; border-radius: 999px;
+ font-size: 13px; font-weight: 700; margin-bottom: 12px;
+ }
+ .hero h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; margin-bottom: 10px; }
+ .hero h1 span { color: var(--green); }
+ .hero p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 17px; }
+
+ .grid {
+ display: grid; grid-template-columns: 1.05fr 0.95fr;
+ gap: 24px; padding: 28px 0 64px; align-items: start;
+ }
+ @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+ .card {
+ background: var(--white); border: 1px solid var(--line);
+ border-radius: var(--radius); padding: 24px;
+ box-shadow: var(--shadow); margin-bottom: 20px;
+ }
+ .card h2 { font-size: 20px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+ .card h3 { font-size: 16px; margin: 16px 0 8px; }
+
+ .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+ @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+ label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 10px 0 5px; }
+ input[type="text"], select, textarea {
+ width: 100%; padding: 11px 14px;
+ border: 2px solid var(--line); border-radius: 12px;
+ font: inherit; color: var(--ink); background: #fff;
+ transition: border-color 0.15s;
+ }
+ input[type="text"]:focus, select:focus, textarea:focus {
+ outline: none; border-color: var(--green);
+ }
+ textarea { min-height: 220px; resize: vertical; line-height: 1.65; }
+
+ .scan-box {
+ border: 2px dashed #cbd5e1; border-radius: 14px;
+ padding: 16px; text-align: center; background: #f8fafc;
+ margin: 12px 0;
+ }
+ .scan-box input[type="file"] { display: none; }
+ .scan-preview {
+ max-height: 180px; margin: 10px auto 0; border-radius: 10px;
+ display: none; border: 1px solid var(--line);
+ }
+
+ .samples { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+ .btn {
+ display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+ padding: 12px 22px; border-radius: 999px; border: 2px solid transparent;
+ font: inherit; font-weight: 700; cursor: pointer; font-size: 15px;
+ transition: transform 0.12s, background 0.15s;
+ }
+ .btn:hover { transform: translateY(-1px); }
+ .btn-primary { background: var(--green); color: #fff; }
+ .btn-primary:hover { background: var(--green-dark); }
+ .btn-ghost { background: #fff; border-color: var(--line); color: var(--ink); }
+ .btn-ghost:hover { border-color: var(--green); color: var(--green-dark); }
+ .btn-sm { padding: 7px 14px; font-size: 13px; }
+ .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+ .score-banner {
+ display: flex; align-items: center; justify-content: space-between;
+ gap: 16px; flex-wrap: wrap;
+ background: linear-gradient(135deg, var(--green-soft), #f0fdf4);
+ border: 1px solid #bbf7d0; border-radius: 16px;
+ padding: 18px 20px; margin-bottom: 18px;
+ }
+ .score-num { font-size: 44px; font-weight: 800; color: var(--green-dark); line-height: 1; }
+ .grade-pill {
+ display: inline-block; padding: 6px 14px; border-radius: 999px;
+ background: var(--green); color: #fff; font-weight: 800; font-size: 14px;
+ }
+ .dim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+ .dim {
+ background: #f8fafc; border: 1px solid var(--line);
+ border-radius: 14px; padding: 12px 14px;
+ }
+ .dim-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+ .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+ .bar i { display: block; height: 100%; background: var(--green); border-radius: 999px; }
+
+ .annotated {
+ background: #f8fafc; border: 1px solid var(--line);
+ border-radius: 14px; padding: 16px; white-space: pre-wrap;
+ line-height: 1.8; font-size: 15px; max-height: 300px; overflow-y: auto;
+ }
+ mark.err-spell { background: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; border-bottom: 2px solid #dc2626; }
+ mark.err-gram { background: #fef3c7; color: #92400e; padding: 1px 4px; border-radius: 4px; border-bottom: 2px solid #d97706; }
+ mark.err-style { background: #e0f2fe; color: #075985; padding: 1px 4px; border-radius: 4px; border-bottom: 2px solid #0284c7; }
+
+ .issue-list { list-style: none; display: grid; gap: 8px; }
+ .issue-item {
+ padding: 10px 12px; border-radius: 12px; font-size: 14px;
+ border-left: 4px solid var(--blue); background: var(--blue-soft);
+ }
+ .issue-item.warn { border-color: #d97706; background: var(--yellow-soft); }
+ .issue-item.err { border-color: var(--red); background: var(--red-soft); }
+ .issue-item.good { border-color: var(--green); background: var(--green-soft); }
+
+ .lesson-card {
+ display: flex; justify-content: space-between; align-items: center; gap: 12px;
+ padding: 12px 14px; border-radius: 14px;
+ border: 1px solid var(--line); background: #fff; margin-bottom: 10px;
+ }
+ .lesson-card b { display: block; font-size: 14px; }
+ .lesson-card small { color: var(--muted); font-size: 12px; }
+
+ .check-list { list-style: none; display: grid; gap: 8px; font-size: 14px; }
+ .check-list label { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-weight: 500; color: var(--ink); cursor: pointer; }
+
+ .empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+ footer {
+ background: #0f172a; color: #cbd5e1;
+ padding: 28px 0; text-align: center; font-size: 14px;
+ }
+ @media print {
+ header, .no-print, footer { display: none !important; }
+ .grid { grid-template-columns: 1fr; padding: 0; }
+ .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+ }
+ </style>
+</head>
+<body>
+ <div class="flagbar"></div>
+ <header>
+ <div class="container nav">
+ <a class="brand" href="index.html">
+ <div class="logo">EL</div>
+ <div>
+ <b>Empower Learn SL</b>
+ <small>AI Composition Diagnostic</small>
+ </div>
+ </a>
+ <nav class="navr">
+ <a href="index.html">Home</a>
+ <a href="learn.html">Lessons</a>
+ <a href="reading.html">Reading</a>
+ <a href="past-questions.html">Past Questions</a>
+ </nav>
+ </div>
+ </header>
+
+ <section class="hero">
+ <div class="container">
+ <span class="tag">🇸🇱 MBSSE • NPSE • BECE • WASSCE Aligned</span>
+ <h1>AI Composition &amp; <span>Letter-Writing Diagnostic</span></h1>
+ <p>Scan or paste a student's composition or letter to grade grammar, format, and structure, receive encouraging diagnostic feedback, and jump directly to matching Empower Learn SL lesson notes.</p>
+ </div>
+ </section>
+
+ <main class="container grid">
+ <!-- Left Column: Input & Scanner -->
+ <div class="no-print">
+ <div class="card">
+ <h2>📝 1. Student Submission &amp; Scanner</h2>
+ <div class="row2">
+ <div>
+ <label for="studentName">Student Name (Optional)</label>
+ <input type="text" id="studentName" placeholder="e.g., Aminata Kamara" />
+ </div>
+ <div>
+ <label for="studentClass">Class / Exam Level</label>
+ <select id="studentClass">
+ <option value="npse">Primary 4–6 (NPSE)</option>
+ <option value="bece" selected>JSS 1–3 (BECE)</option>
+ <option value="wassce">SSS 1–3 (WASSCE)</option>
+ </select>
+ </div>
+ </div>
+ <div class="row2">
+ <div>
+ <label for="writingType">Writing Type</label>
+ <select id="writingType">
+ <option value="formal_letter">Formal Letter</option>
+ <option value="informal_letter">Informal (Friendly) Letter</option>
+ <option value="narrative">Narrative Composition</option>
+ <option value="descriptive">Descriptive Composition</option>
+ <option value="argumentative">Argumentative / Debate Essay</option>
+ <option value="article">Article / Speech</option>
+ </select>
+ </div>
+ <div>
+ <label for="topicPrompt">Prompt / Topic</label>
+ <input type="text" id="topicPrompt" placeholder="e.g., Request for a school library" />
+ </div>
+ </div>
+
+ <div class="scan-box">
+ <p style="font-size:14px; color:var(--muted); margin-bottom:8px;">
+ <strong>📷 Scan Handwritten or Printed Work</strong><br />
+ Upload a clear photo of the exercise book page to preview it while verifying or transcribing the text below.
+ </p>
+ <label for="scanFile" class="btn btn-ghost btn-sm" style="display:inline-flex; margin:0;">Choose Photo / Scan</label>
+ <input type="file" id="scanFile" accept="image/*" />
+ <div id="scanStatus" style="font-size:12px; color:var(--green-dark); margin-top:6px;"></div>
+ <img id="scanPreview" class="scan-preview" alt="Scanned composition preview" />
+ </div>
+
+ <label for="compositionText">Composition / Letter Text</label>
+ <div class="samples">
+ <button type="button" class="btn btn-ghost btn-sm" onclick="loadSample('formal')">Load Formal Letter Sample</button>
+ <button type="button" class="btn btn-ghost btn-sm" onclick="loadSample('informal')">Load Informal Letter Sample</button>
+ <button type="button" class="btn btn-ghost btn-sm" onclick="loadSample('essay')">Load NPSE Essay Sample</button>
+ </div>
+ <textarea id="compositionText" placeholder="Paste or type the student's composition or letter here..."></textarea>
+
+ <div class="actions">
+ <button type="button" class="btn btn-primary" onclick="runDiagnostic()">✨ Analyze &amp; Grade</button>
+ <button type="button" class="btn btn-ghost" onclick="clearAll()">Clear</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Right Column: Diagnostic Report -->
+ <div id="reportColumn">
+ <div class="card" id="emptyCard">
+ <div class="empty-state">
+ <div style="font-size:48px; margin-bottom:10px;">📋</div>
+ <h3>Ready to Diagnose</h3>
+ <p>Paste a student's composition, upload a scan, or click a sample button on the left, then tap <strong>Analyze &amp; Grade</strong> to see the full rubric score, grammar highlights, and linked lesson notes.</p>
+ </div>
+ </div>
+
+ <div id="resultsWrap" style="display:none;">
+ <div class="card">
+ <div class="score-banner">
+ <div>
+ <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;" id="reportMeta">Diagnostic Report</div>
+ <div class="score-num" id="totalScore">0/100</div>
+ </div>
+ <div style="text-align:right;">
+ <span class="grade-pill" id="gradeBadge">Credit</span>
+ <div style="font-size:12px; color:var(--muted); margin-top:6px;" id="wordStats">0 words • 0 sentences</div>
+ </div>
+ </div>
+
+ <div class="dim-grid" id="dimGrid"></div>
+
+ <div class="actions no-print" style="margin-top:4px;">
+ <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ Print Diagnostic Report</button>
+ </div>
+ </div>
+
+ <div class="card">
+ <h2>🔍 Annotated Text &amp; Grammar Highlights</h2>
+ <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+ <mark class="err-spell">Spelling</mark> &nbsp;
+ <mark class="err-gram">Grammar / Agreement</mark> &nbsp;
+ <mark class="err-style">Tone / Style</mark>
+ </p>
+ <div class="annotated" id="annotatedText"></div>
+ </div>
+
+ <div class="card">
+ <h2>🧠 Diagnostic Feedback &amp; Coaching</h2>
+ <h3>Strengths</h3>
+ <ul class="issue-list" id="strengthsList"></ul>
+ <h3>Areas to Improve</h3>
+ <ul class="issue-list" id="issuesList"></ul>
+ <h3>Student Revision Checklist</h3>
+ <ul class="check-list" id="checklist"></ul>
+ </div>
+
+ <div class="card">
+ <h2>📚 Linked Empower Learn SL Lesson Notes</h2>
+ <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Recommended study units based on the errors detected in this script:</p>
+ <div id="lessonLinks"></div>
+ </div>
+ </div>
+ </div>
+ </main>
+
+ <footer>
+ <div class="container">
+ © 2026 Empower Learn Sierra Leone – EduHub • Learn • Grow • Empower • Free MBSSE-Aligned Tool
+ </div>
+ </footer>
+
+ <script>
+ const SAMPLES = {
+ formal: {
+ name: "Mohamed Sesay",
+ level: "bece",
+ type: "formal_letter",
+ topic: "Request for new textbooks in the school library",
+ text: `15 Wilkinson Road,
+Freetown.
+30th December, 2026.
+
+The Principal,
+Government Model Secondary School,
+Freetown.
+
+Dear Sir,
+
+REQUEST FOR ADDITIONAL TEXTBOOKS IN THE SCHOOL LIBRARY
+
+I am writing to respectfuly request for more English and Mathematics textbooks for our school library. Many pupils in JSS 2 dont have personal copies because their parents cannot afford to buy them.
+
+Last term, when we were preparing for our examinations, the library had only five copies of the English Language Arts textbook. This made it very difficult for all of us to study well. If we recieve more books, our grades will surely improve.
+
+I would be very grateful if you could look into this matter and help us. Thank you very much for your time and kind consideration.
+
+Yours faithfully,
+Mohamed Sesay
+JSS 2 Class Prefect`
+ },
+ informal: {
+ name: "Fatmata Bangura",
+ level: "bece",
+ type: "informal_letter",
+ topic: "Describing my holiday in Freetown",
+ text: `22 Kissy Road,
+Freetown.
+30th December, 2026.
+
+Dear Aminata,
+
+How are you doing over there in Bo? i hope you and your family are keeping well. I am writing to tell you about how I spent my Christmas holiday in Freetown.
+
+First, my uncle took me and my brother to Lumley Beach. The water was very clean and we played football on the sand. Later we ate grilled fish and fried plantain. It was so much fun!
+
+Please write back soon and tell me about your own holiday. Send my greetings to your parents.
+
+Your friend,
+Fatmata`
+ },
+ essay: {
+ name: "Ibrahim Koroma",
+ level: "npse",
+ type: "descriptive",
+ topic: "My Family",
+ text: `My family is a very happy family. We live in Kenema. There are five peoples in my family: my father, my mother, my sister, my brother and me.
+
+My father is a teacher and my mother sells rice at the market. They works very hard to take care of us. Every evening we eat together and do our homework.
+
+I love my family because we help each other every day.`
+ }
+ };
+
+ const SPELL_MAP = {
+ respectfuly: "respectfully",
+ recieve: "receive",
+ seperate: "separate",
+ occured: "occurred",
+ becuase: "because",
+ definately: "definitely",
+ untill: "until",
+ goverment: "government",
+ enviroment: "environment",
+ begining: "beginning",
+ writting: "writing",
+ adress: "address",
+ tommorow: "tomorrow",
+ alright: "all right"
+ };
+
+ const INFORMAL_WORDS = ["don't", "dont", "can't", "cant", "won't", "wont", "i'm", "gonna", "wanna", "kids", "guys", "awesome", "cool"];
+ const TRANSITIONS = ["first", "second", "finally", "however", "therefore", "moreover", "furthermore", "in addition", "meanwhile", "later", "because", "although", "consequently", "for example"];
+
+ function loadSample(key) {
+ const s = SAMPLES[key];
+ document.getElementById("studentName").value = s.name;
+ document.getElementById("studentClass").value = s.level;
+ document.getElementById("writingType").value = s.type;
+ document.getElementById("topicPrompt").value = s.topic;
+ document.getElementById("compositionText").value = s.text;
+ }
+
+ document.getElementById("scanFile").addEventListener("change", (e) => {
+ const file = e.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = (ev) => {
+ const img = document.getElementById("scanPreview");
+ img.src = ev.target.result;
+ img.style.display = "block";
+ document.getElementById("scanStatus").textContent = "Loaded scan: " + file.name + " — verify or type the transcribed text below, then click Analyze & Grade.";
+ };
+ reader.readAsDataURL(file);
+ });
+
+ function clearAll() {
+ document.getElementById("compositionText").value = "";
+ document.getElementById("scanPreview").style.display = "none";
+ document.getElementById("scanStatus").textContent = "";
+ document.getElementById("emptyCard").style.display = "block";
+ document.getElementById("resultsWrap").style.display = "none";
+ }
+
+ function escapeHtml(str) {
+ return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+ }
+
+ function runDiagnostic() {
+ const raw = document.getElementById("compositionText").value.trim();
+ if (!raw) {
+ alert("Please paste, type, or load a sample composition first.");
+ return;
+ }
+ const level = document.getElementById("studentClass").value;
+ const type = document.getElementById("writingType").value;
+ const student = document.getElementById("studentName").value.trim() || "Student";
+ const topic = document.getElementById("topicPrompt").value.trim();
+
+ const words = raw.match(/\b[A-Za-z']+\b/g) || [];
+ const wordCount = words.length;
+ const sentences = raw.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+ const paragraphs = raw.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+
+ const targetWords = level === "npse" ? 120 : (level === "bece" ? 200 : 350);
+ const isFormal = type === "formal_letter";
+ const isInformal = type === "informal_letter";
+
+ const issues = [];
+ const strengths = [];
+ const lessons = new Set();
+
+ // 1. Content score (out of 30)
+ let contentScore = Math.round(Math.min(30, (wordCount / targetWords) * 26) + (wordCount >= targetWords * 0.6 ? 4 : 0));
+ if (topic) {
+ const kw = topic.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+ const hits = kw.filter(w => raw.toLowerCase().includes(w)).length;
+ if (kw.length > 0 && hits > 0) {
+ contentScore = Math.min(30, contentScore + 2);
+ strengths.push("On-topic writing: includes key ideas from the prompt.");
+ } else if (kw.length > 0) {
+ issues.push({ cls: "warn", text: "Prompt focus: try weaving more keywords from your topic ('" + topic + "') into the opening and body paragraphs." });
+ }
+ }
+ if (wordCount >= targetWords * 0.8) {
+ strengths.push("Strong length (" + wordCount + " words), well aligned with " + level.toUpperCase() + " expectations.");
+ } else {
+ issues.push({ cls: "warn", text: "Length (" + wordCount + " words) is below the typical " + level.toUpperCase() + " target (~" + targetWords + " words). Add more supporting details and examples." });
+ }
+
+ // 2. Organization & Format (out of 20)
+ let orgScore = 8;
+ if (paragraphs.length >= 3) {
+ orgScore += 6;
+ strengths.push("Clear paragraphing (" + paragraphs.length + " blocks), making the script easy to follow.");
+ } else {
+ issues.push({ cls: "warn", text: "Use at least 3–4 separate paragraphs (Introduction, Body, Conclusion) to organize your ideas." });
+ lessons.add("ela_paragraphs");
+ }
+
+ if (isFormal) {
+ const hasDearSir = /dear\s+(sir|madam)/i.test(raw);
+ const hasYoursFaithfully = /yours\s+faithfully/i.test(raw);
+ const hasTitle = paragraphs.some(p => p === p.toUpperCase() && p.length > 10);
+ if (hasDearSir) orgScore += 2; else issues.push({ cls: "err", text: "Formal letter format: missing formal salutation ('Dear Sir,' or 'Dear Madam,')." });
+ if (hasTitle) orgScore += 2; else issues.push({ cls: "warn", text: "Formal letter format: add a clear CAPITALISED heading/title line below the salutation." });
+ if (hasYoursFaithfully) orgScore += 2; else issues.push({ cls: "err", text: "Formal letter format: close with 'Yours faithfully,' followed by your signature and full name." });
+ if (!hasDearSir || !hasYoursFaithfully || !hasTitle) lessons.add("formal_letter");
+ } else if (isInformal) {
+ const hasDear = /dear\s+\w+/i.test(raw);
+ const hasClose = /(your\s+friend|yours\s+sincerely|yours\s+affectionately|with\s+love)/i.test(raw);
+ if (hasDear) orgScore += 3; else issues.push({ cls: "err", text: "Informal letter format: start with a friendly salutation like 'Dear Aminata,'." });
+ if (hasClose) orgScore += 3; else issues.push({ cls: "warn", text: "Informal letter format: add a warm closing like 'Your friend,' or 'With love,'." });
+ } else {
+ orgScore += Math.min(6, paragraphs.length * 2);
+ }
+ orgScore = Math.min(20, orgScore);
+
+ // 3. Expression & Vocabulary (out of 20)
+ const uniqueWords = new Set(words.map(w => w.toLowerCase())).size;
+ const ttr = wordCount ? uniqueWords / wordCount : 0;
+ const usedTrans = TRANSITIONS.filter(t => new RegExp("\\b" + t + "\\b", "i").test(raw));
+ let exprScore = Math.min(20, Math.round(10 + ttr * 8 + usedTrans.length * 1.5));
+ if (usedTrans.length >= 2) {
+ strengths.push("Good use of linking words (" + usedTrans.slice(0, 4).join(", ") + ") for smooth flow.");
+ } else {
+ issues.push({ cls: "info", text: "Add transition words (e.g., 'Furthermore', 'However', 'In addition', 'Finally') to connect your ideas." });
+ }
+
+ // 4. Mechanical Accuracy & Grammar (out of 30)
+ let mechScore = 30;
+ let annotated = escapeHtml(raw);
+ let spellHits = 0, gramHits = 0, styleHits = 0;
+
+ // Spelling checks
+ Object.keys(SPELL_MAP).forEach(bad => {
+ const re = new RegExp("\\b" + bad + "\\b", "gi");
+ if (re.test(raw)) {
+ spellHits++;
+ mechScore -= 3;
+ annotated = annotated.replace(re, m => '<mark class="err-spell" title="Suggestion: ' + SPELL_MAP[bad] + '">' + m + '</mark>');
+ issues.push({ cls: "err", text: 'Spelling: "' + bad + '" should be spelled "' + SPELL_MAP[bad] + '".' });
+ }
+ });
+
+ // Common grammar / agreement checks
+ const GRAM_RULES = [
+ { re: /\bpeoples\b/gi, fix: "people", msg: "'people' is already plural (avoid 'peoples' for a group of individuals)." },
+ { re: /\bchilds\b/gi, fix: "children", msg: "Irregular plural: use 'children' instead of 'childs'." },
+ { re: /\bthey works\b/gi, fix: "they work", msg: "Subject-verb agreement: use 'they work' (plural subject takes base verb)." },
+ { re: /\brequest for\b/gi, fix: "request", msg: "Wordiness: 'request' already includes 'for' — write 'request more textbooks'." },
+ { re: /\bdont\b/gi, fix: "do not / don't", msg: "Missing apostrophe in contraction ('don't' — or write 'do not' in formal writing)." },
+ { re: /\s+i\s+/g, fix: " I ", msg: "Always capitalise the pronoun 'I'." }
+ ];
+ GRAM_RULES.forEach(r => {
+ if (r.re.test(raw)) {
+ gramHits++;
+ mechScore -= 3;
+ annotated = annotated.replace(r.re, m => '<mark class="err-gram" title="Fix: ' + r.fix + '">' + m + '</mark>');
+ issues.push({ cls: "warn", text: "Grammar: " + r.msg });
+ }
+ });
+
+ // Formal tone contractions / slang check
+ if (isFormal) {
+ INFORMAL_WORDS.forEach(w => {
+ const re = new RegExp("\\b" + w + "\\b", "gi");
+ if (re.test(raw) && !/dont/i.test(w)) {
+ styleHits++;
+ mechScore -= 2;
+ annotated = annotated.replace(re, m => '<mark class="err-style" title="Use formal phrasing">' + m + '</mark>');
+ issues.push({ cls: "info", text: 'Formal tone: avoid informal word/contraction "' + w + '" in a formal letter.' });
+ }
+ });
+ }
+
+ if (spellHits > 0 || gramHits > 0) lessons.add("nouns_plurals");
+ if (styleHits > 0 || isFormal) lessons.add("formal_letter");
+ if (gramHits > 0) lessons.add("reading_packs");
+ mechScore = Math.max(8, mechScore);
+
+ const total = Math.min(100, contentScore + orgScore + exprScore + mechScore);
+ let grade = "F9 — Needs Support";
+ if (total >= 80) grade = "A1 — Excellent";
+ else if (total >= 70) grade = "B2 — Very Good";
+ else if (total >= 60) grade = "C4 — Credit";
+ else if (total >= 50) grade = "D7 — Pass";
+
+ if (strengths.length === 0) strengths.push("Completed a full draft — a great starting point! Mistakes are stepping stones to mastery.");
+ if (issues.length === 0) issues.push({ cls: "good", text: "No major grammar or spelling errors detected. Great work!" });
+
+ document.getElementById("emptyCard").style.display = "none";
+ document.getElementById("resultsWrap").style.display = "block";
+ document.getElementById("reportMeta").textContent = student + " • " + level.toUpperCase() + " • " + type.replace("_", " ").toUpperCase();
+ document.getElementById("totalScore").textContent = total + "/100";
+ document.getElementById("gradeBadge").textContent = grade;
+ document.getElementById("wordStats").textContent = wordCount + " words • " + sentences.length + " sentences • " + paragraphs.length + " paragraphs";
+
+ const dims = [
+ { label: "Content & Relevance", val: contentScore, max: 30 },
+ { label: "Organization & Format", val: orgScore, max: 20 },
+ { label: "Expression & Vocabulary", val: exprScore, max: 20 },
+ { label: "Grammar & Mechanics", val: mechScore, max: 30 }
+ ];
+ document.getElementById("dimGrid").innerHTML = dims.map(d =>
+ `<div class="dim">
+ <div class="dim-head"><span>${d.label}</span><span>${d.val}/${d.max}</span></div>
+ <div class="bar"><i style="width:${Math.round(d.val / d.max * 100)}%"></i></div>
+ </div>`
+ ).join("");
+
+ document.getElementById("annotatedText").innerHTML = annotated;
+ document.getElementById("strengthsList").innerHTML = strengths.map(s => '<li class="issue-item good">✓ ' + escapeHtml(s) + '</li>').join("");
+ document.getElementById("issuesList").innerHTML = issues.map(i => '<li class="issue-item ' + i.cls + '">' + escapeHtml(i.text) + '</li>').join("");
+
+ const checklistItems = [
+ "Check every sentence begins with a capital letter and ends with a full stop.",
+ "Correct all highlighted spelling and subject-verb agreement mistakes.",
+ isFormal ? "Verify sender's address, date, recipient's address, CAPITALISED title, and 'Yours faithfully,'." : "Ensure your ideas flow smoothly across Introduction, Body, and Conclusion.",
+ "Read the revised composition aloud once before submitting."
+ ];
+ document.getElementById("checklist").innerHTML = checklistItems.map((c, idx) =>
+ '<li><label><input type="checkbox" id="chk' + idx + '" /> ' + escapeHtml(c) + '</label></li>'
+ ).join("");
+
+ const LESSON_CATALOG = {
+ nouns_plurals: { title: "Class 6 ELA — Unit 1: Nouns, Plurals & Sentence Use", desc: "Irregular plurals, subject-verb agreement, and sentence accuracy.", href: "learn.html" },
+ ela_paragraphs: { title: "Class 4 & 5 ELA — Writing & Guided Paragraph Structure", desc: "Building clear Introduction, Body, and Conclusion paragraphs.", href: "learn.html" },
+ formal_letter: { title: "BECE & WASSCE Letter-Writing Format Guide", desc: "Formal vs. informal tone, salutations, titles, and closings.", href: "past-questions.html" },
+ reading_packs: { title: "Reading Comprehension & Vocabulary Mastery Packs", desc: "NPSE & JSS 1 stories with contextual vocabulary and answer keys.", href: "reading.html" }
+ };
+ if (lessons.size === 0) lessons.add("reading_packs");
+ document.getElementById("lessonLinks").innerHTML = Array.from(lessons).map(k => {
+ const l = LESSON_CATALOG[k];
+ return `<div class="lesson-card">
+ <div><b>${l.title}</b><small>${l.desc}</small></div>
+ <a class="btn btn-primary btn-sm" href="${l.href}">Open →</a>
+ </div>`;
+ }).join("");
+ }
+ </script>
+</body>
+</html>
